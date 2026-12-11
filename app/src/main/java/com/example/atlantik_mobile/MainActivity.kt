@@ -7,75 +7,69 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.atlantik_mobile.ecrans.*
-import com.example.atlantik_mobile.modele.Traversee
 import com.example.atlantik_mobile.navigation.Destination
+import com.example.atlantik_mobile.viewmodel.ReservationViewModel
 
-class MainActivity : ComponentActivity() { // Début bloc de la classe MainActivity
-    override fun onCreate(savedInstanceState: Bundle?) { // Début bloc de la méthode onCreate
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val listeTraversees = listOf(
-            Traversee(1,2,3,"10/12/26-17h10", "11/12/26-13h20",0),
-            Traversee(2,1,1,"9/12/26-17h10", "10/12/26-13h20",0)
-        )
-
-        setContent { // Début bloc de l'interface graphique (Compose)
-            MaterialTheme { // Début bloc du thème général de l'application
+        setContent {
+            MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
-                ) { // Début bloc du conteneur principal (Surface)
-
-
+                ) {
                     val navController = rememberNavController()
+                    val reservationViewModel: ReservationViewModel = viewModel()
 
                     NavHost(
                         navController = navController,
                         startDestination = Destination.Accueil.route
-                    ) { // Début bloc de configuration du graphe de navigation (routes)
-
-                        composable(Destination.Accueil.route) { // Début bloc route : Écran d'accueil
+                    ) {
+                        // Écran d'accueil
+                        composable(Destination.Accueil.route) {
                             EcranAccueil(
                                 versListe = { navController.navigate(Destination.Liste.route) },
                                 versAjout = { navController.navigate(Destination.Ajout.route) }
                             )
-                        } // Fin bloc route : Écran d'accueil
+                        }
 
-                        composable(Destination.Liste.route) { // Début bloc route : Écran de la liste
-                            EcranTraversees (
-                                traversees = listeTraversees,
-                                surClicTraversee = { traversee ->
-                                    navController.navigate(Destination.Detail.creerRoute(traversee.reference))
+                        // Écran de la liste des réservations
+                        composable(Destination.Liste.route) {
+                            EcranReservations(
+                                viewModel = reservationViewModel,
+                                surClicReservation = { reservation ->
+                                    navController.navigate(Destination.Detail.creerRoute(reservation.noReservation))
                                 },
-                                retourAccueil = { navController.popBackStack() } // dépilement
+                                retourAccueil = { navController.popBackStack() }
                             )
-                        } // Fin bloc route : Écran de la liste
+                        }
 
-                        composable(Destination.Detail.route) {// Début bloc route : Écran de détail
+                        // Écran de détail d'une réservation
+                        composable(Destination.Detail.route) { backStackEntry ->
+                            val reference = backStackEntry.arguments?.getString("reference") ?: ""
+                            EcranDetailReservation(
+                                reservationId = reference,
+                                viewModel = reservationViewModel,
+                                retourListe = { navController.popBackStack() }
+                            )
+                        }
 
-                                backStackEntry ->
-                            val reference = backStackEntry.arguments?.getString("reference")
-                            val produitTrouve = listeTraversees.find { it.reference == reference }
-
-//                            EcranDetailProduit(
-//                                produit = produitTrouve,
-//                                retourListe = { navController.popBackStack() } // dépilement
-//                            )
-                        } // Fin bloc route : Écran de détail
-
-//                        composable(Destination.Ajout.route) { // Début bloc route : Écran d'ajout
-//                            EcranAjoutProduit(
-//                                retourAccueil = { navController.popBackStack() } // dépilement
-//                            )
-//                        } // Fin bloc route : Écran d'ajout
-
-                    } // Fin bloc du NavHost
-                } // Fin bloc de la Surface
-            } // Fin bloc du MaterialTheme
-        } // Fin bloc setContent
-    } // Fin bloc onCreate
-} // Fin bloc MainActivity
+                        // Écran d'ajout (à réactiver quand EcranAjoutReservation existera)
+                        // composable(Destination.Ajout.route) {
+                        //     EcranAjoutReservation(
+                        //         retourAccueil = { navController.popBackStack() }
+                        //     )
+                        // }
+                    }
+                }
+            }
+        }
+    }
+}

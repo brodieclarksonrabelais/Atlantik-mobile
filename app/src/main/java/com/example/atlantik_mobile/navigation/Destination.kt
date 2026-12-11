@@ -11,7 +11,7 @@ sealed class Destination(val route: String) {
         // creerRoute: Fonction utilitaire propre à cette destination.
         // => permet de fabriquer proprement l'URL finale en remplaçant
         // "{reference}" par la vraie valeur (ex: "detail/P04").
-        fun creerRoute(reference: String) = "detail/$reference"
+        fun creerRoute(reference: Int) = "detail/$reference"
     }
     object Ajout : Destination("ajout")
 }
