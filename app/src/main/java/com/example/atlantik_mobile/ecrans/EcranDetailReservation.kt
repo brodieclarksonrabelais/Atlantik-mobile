@@ -17,7 +17,7 @@ fun EcranDetailReservation(
     viewModel: ReservationViewModel,
     retourListe: () -> Unit
 ) {
-    // Charge la réservation dès que l'écran apparaît (ou si l'id change)
+    // Charge la réservati  on dès que l'écran apparaît (ou si l'id change)
     LaunchedEffect(reservationId) {
         viewModel.chargerReservationDetail(reservationId)
     }
@@ -41,7 +41,7 @@ fun EcranDetailReservation(
                 Text(text = "Réservation n°${r.noReservation}", style = MaterialTheme.typography.bodyLarge)
                 Text(text = "Traversée n°${r.noTraversee}", style = MaterialTheme.typography.bodyLarge)
                 Text(text = "Client n°${r.noClient}", style = MaterialTheme.typography.bodyLarge)
-                Text(text = "Date de réservation : ${r.dateHeure}", style = MaterialTheme.typography.bodyLarge)
+                Text(text = "Date de réservation : ${r.dateReservation}", style = MaterialTheme.typography.bodyLarge)
                 Text(text = "Montant total : ${"%.2f".format(r.montantTotal)} €", style = MaterialTheme.typography.bodyLarge)
                 Text(text = "Payée : ${if (r.paye == 1) "Oui" else "Non"}", style = MaterialTheme.typography.bodyLarge)
                 Text(text = "Mode de règlement : ${r.modeReglement ?: "Non renseigné"}", style = MaterialTheme.typography.bodyLarge)

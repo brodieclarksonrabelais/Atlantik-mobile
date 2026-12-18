@@ -14,4 +14,5 @@ sealed class Destination(val route: String) {
         fun creerRoute(reference: Int) = "detail/$reference"
     }
     object Ajout : Destination("ajout")
+    object Login : Destination("login")
 }

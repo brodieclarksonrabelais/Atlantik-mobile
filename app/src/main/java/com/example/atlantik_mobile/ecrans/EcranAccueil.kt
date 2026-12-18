@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun EcranAccueil(versListe: () -> Unit, versAjout: () -> Unit) {
+fun EcranAccueil(versListe: () -> Unit, versAjout: () -> Unit, surDeconnexion: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.Center,
@@ -16,6 +16,13 @@ fun EcranAccueil(versListe: () -> Unit, versAjout: () -> Unit) {
     ) {
         Text(text = "Bienvenue sur Atlantik", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(24.dp))
+        OutlinedButton(
+            onClick = surDeconnexion,
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
+        ) {
+            Text(text = "Se déconnecter")
+        }
         Button(onClick = versListe, modifier = Modifier.fillMaxWidth()) {
             Text(text = "Voir la liste des réservations")
         }
